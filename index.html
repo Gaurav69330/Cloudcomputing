@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Reviews</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Movie Reviews</h1>
+
+  <div class="form">
+    <input type="text" id="Movie_Name" placeholder="Movie Name" />
+    <input type="number" id="Rating" placeholder="Rating (0-5)" min="0" max="5" />
+    <input type="text" id="Director_name" placeholder="Director" />
+    <input type="date" id="Release_date" />
+    <button onclick="addReview()">Add Review</button>
+  </div>
+
+  <div class="sort">
+    <label>Sort by:</label>
+    <select id="sortField" onchange="loadReviews()">
+      <option value="Movie_Name">Movie Name</option>
+      <option value="Rating">Rating</option>
+      <option value="Director_name">Director</option>
+      <option value="releaseDate">Release Date</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Movie Name</th>
+        <th>Rating</th>
+        <th>Director</th>
+        <th>Release Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="reviewsTable"></tbody>
+  </table>
+
+  <!-- Firebase -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
